@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alertmanager-config
+  namespace: observability-demo
+data:
+  alertmanager.yml: |
+    global:
+      resolve_timeout: 5m
+
+    route:
+      receiver: 'default-receiver'
+      group_by: ['alertname']
+      group_wait: 30s
+      group_interval: 5m
+      repeat_interval: 1h
+
+    receivers:
+      - name: 'default-receiver'
+        email_configs:
+          - to: "allanhdez19@gmail.com"
+            from: "allanhdez19@gmail.com"
+            smarthost: "smtp.gmail.com:587"
+            auth_username: "allanhdez19@gmail.com"
+            auth_password: "fmrbfyrhdxdqsiid"
+            require_tls: true

@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-rules
+  namespace: observability-demo
+data:
+  app-rules.yml: |
+    groups:
+      - name: app-alerts
+        rules:
+          - alert: DemoAppDown
+            expr: up{job="demo-app"} == 0
+            for: 1m
+            labels:
+              severity: critical
+            annotations:
+              summary: "La demo-app no está respondiendo"
+              description: "El servicio demo-app no se ha podido scrapear por al menos 1 minuto."
+
+          - alert: HighErrorRate
+            expr: |
+              rate(app_request_count{http_status=~"5.."}[5m])
+              /
+              rate(app_request_count[5m]) > 0.05
+            for: 2m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Tasa de error alta en demo-app"
+              description: "Más del 5% de los requests han retornado 5xx en los últimos 5 minutos."
