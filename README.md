@@ -79,7 +79,7 @@ You can view these metrics directly at `/metrics` on the application service or 
    minikube service alertmanager -n web-monitoring
    ```
 
-   El comando `minikube service` imprimirá una URL para cada servicio; ábrelas en tu navegador para acceder a la aplicación, Prometheus, Grafana y Alertmanager.
+   The `minikube service` command will print a URL for each service; open them in your browser to access the application, Prometheus, Grafana, and Alertmanager.
 
 ## Accessing Prometheus and Grafana
 
