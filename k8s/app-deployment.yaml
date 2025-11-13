@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: demo-app
-  namespace: observability-demo
+  name: web-monitoring-app
+  namespace: web-monitoring
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: demo-app
+      app: web-monitoring-app
   template:
     metadata:
       labels:
-        app: demo-app
+        app: web-monitoring-app
     spec:
       containers:
-        - name: demo-app
+        - name: web-monitoring-app
           image: your-docker-username/web-monitoring:latest
           imagePullPolicy: IfNotPresent
           ports:

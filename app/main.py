@@ -27,6 +27,7 @@ HEALTH_STATUS = Gauge(
     "Estado de salud de la app (1 = OK, 0 = FAIL)"
 )
 
+
 HEALTH_STATUS.set(1)
 
 
